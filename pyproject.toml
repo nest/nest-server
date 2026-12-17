@@ -1,6 +1,6 @@
 [project]
 name = "nest-server"
-version = "3.0.0rc4"
+version = "3.0.0"
 description = "A Python-based API server for the NEST Simulator"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -19,7 +19,7 @@ classifiers = [
   #   3 - Alpha
   #   4 - Beta
   #   5 - Production/Stable
-  "Development Status :: 5 - Beta",
+  "Development Status :: 5 - Production/Stable",
 
   # Indicate who your project is intended for
   "Intended Audience :: Education",
