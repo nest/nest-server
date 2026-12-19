@@ -1,6 +1,6 @@
 [project]
 name = "nest-server"
-version = "3.0.0"
+version = "3.1.0"
 description = "A Python-based API server for the NEST Simulator"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -43,7 +43,6 @@ dependencies = [
   "flask>=3.1.3",
   "flask-cors>=6.0.5",
   "gunicorn>=27.0.0",
-  "nest-simulator>=3.11.0",
   "restrictedpython>=9.0",
 ]
 
@@ -60,6 +59,9 @@ documentation = "https://nest-simulator.readthedocs.io"
 mpi = [
   "docopt>=0.6.2",
   "mpi4py>=4.1.2",
+]
+simulator = [
+  "nest-simulator>=3.11"
 ]
 
 [dependency-groups]

@@ -26,7 +26,7 @@ WORKDIR /app
 ENV UV_PYTHON_CACHE_DIR=$HOME/.cache/uv/python
 
 RUN --mount=type=cache,target=/root/.cache/uv \
-  uv sync
+  uv sync --extra simulator
 
 # Health check: curl the endpoint every 30 seconds
 # -f flag fails silently on HTTP errors (4xx, 5xx)

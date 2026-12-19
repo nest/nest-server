@@ -933,14 +933,13 @@ wheels = [
 
 [[package]]
 name = "nest-server"
-version = "3.0.0"
+version = "3.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
     { name = "flask" },
     { name = "flask-cors" },
     { name = "gunicorn" },
-    { name = "nest-simulator" },
     { name = "restrictedpython" },
 ]
 
@@ -948,6 +947,9 @@ dependencies = [
 mpi = [
     { name = "docopt" },
     { name = "mpi4py" },
+]
+simulator = [
+    { name = "nest-simulator" },
 ]
 
 [package.dev-dependencies]
@@ -967,10 +969,10 @@ requires-dist = [
     { name = "flask-cors", specifier = ">=6.0.5" },
     { name = "gunicorn", specifier = ">=27.0.0" },
     { name = "mpi4py", marker = "extra == 'mpi'", specifier = ">=4.1.2" },
-    { name = "nest-simulator", specifier = ">=3.11.0" },
+    { name = "nest-simulator", marker = "extra == 'simulator'", specifier = ">=3.11" },
     { name = "restrictedpython", specifier = ">=9.0" },
 ]
-provides-extras = ["mpi"]
+provides-extras = ["mpi", "simulator"]
 
 [package.metadata.requires-dev]
 dev = [

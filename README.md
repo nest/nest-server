@@ -45,16 +45,22 @@ free to [drop us a line](https://github.com/nest/nest-server/issues).
 NEST Server is included in all source code distributions of NEST and consequently, also available in derived packages,
 our virtual machine, and Docker images.
 
-For native installations, the package can be simply installed via ```pip```:
+For native installations, the package can be simply installed via ```pip``` (without NEST Simulator):
 
 ```bash
 pip install nest-server
 ```
 
-or in a virtual environment in case you prefer using ```uv```:
+or install with NEST Simulator:
 
 ```bash
-uv pip install nest-server
+pip install nest-server[simulator]
+```
+
+or install in a virtual environment in case you prefer using ```uv```:
+
+```bash
+uv pip install nest-server[simulator]
 ```
 
 or by installing the full NEST development environment in case you prefer using ```mamba```:
@@ -480,10 +486,10 @@ nest-server-api GetStatus '{"nodes": [4], "keys": "n_events"}'
 
 We recommend to use virtual environment, e.g. with ```uv```:
 
-Install ```nest-client``` as an editable package
+Sync uv environments for ```nest-server``` as an editable package
 
 ```bash
-uv pip install -e .
+uv sync --extra simulator
 ```
 
 ### Test against multiple Python versions using ```uv```
