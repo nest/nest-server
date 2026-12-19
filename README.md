@@ -51,15 +51,16 @@ For native installations, the package can be simply installed via ```pip``` (wit
 pip install nest-server
 ```
 
-or use this to install with NEST Simulator:
+or install with NEST Simulator:
+
 ```bash
 pip install nest-server[simulator]
 ```
 
-or in a virtual environment in case you prefer using ```uv```:
+or install in a virtual environment in case you prefer using ```uv```:
 
 ```bash
-uv pip install nest-server
+uv pip install nest-server[simulator]
 ```
 
 or by installing the full NEST development environment in case you prefer using ```mamba```:
@@ -485,10 +486,10 @@ nest-server-api GetStatus '{"nodes": [4], "keys": "n_events"}'
 
 We recommend to use virtual environment, e.g. with ```uv```:
 
-Install ```nest-client``` as an editable package
+Sync uv environments for ```nest-server``` as an editable package
 
 ```bash
-uv pip install -e .
+uv sync --extra simulator
 ```
 
 ### Test against multiple Python versions using ```uv```
