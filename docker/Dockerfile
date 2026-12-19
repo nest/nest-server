@@ -3,7 +3,7 @@
 FROM ubuntu:26.04
 LABEL maintainer="Sebastian Spreizer <spreizer@web.de>"
 ENV HOME=/root
-ENV VERSION=3.0.0rc1
+ENV VERSION=3.0.0
 
 # The installer requires curl (and certificates) to download the release archive
 RUN apt-get update && \
@@ -29,12 +29,7 @@ ENV VIRTUAL_ENV=/opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 RUN --mount=type=cache,target=/root/.cache/uv \
-  uv pip install nest-server==$VERSION
-
-# NOTE: These lines can be removed for NEST Simulator 3.11 or up.
-# Otherwise it will use build-in nest-server command from NEST Simulator.
-RUN rm /opt/venv/bin/nest-server*
-RUN uv pip install --reinstall --no-deps nest-server==$VERSION
+  uv pip install nest-server[simulator]>=$VERSION
 
 # Health check: curl the endpoint every 30 seconds
 # -f flag fails silently on HTTP errors (4xx, 5xx)
